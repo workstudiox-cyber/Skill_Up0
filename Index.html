@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسکیل‌آپ | مرجع پیشرفته هوش مصنوعی</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    
+    <style>
+        /* ========================================
+           بخش اول: متغیرها و استایل‌های پایه
+           ========================================
+        */
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --secondary: #2563eb;
+            --accent: #ec4899;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            --transition-smooth: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Vazirmatn, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ========================================
+           بخش دوم: هدر و ناوبری
+           ========================================
+        */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-menu ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 15px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .search-box {
+            flex: 0 0 25%;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 25px;
+            border-radius: 15px;
+            border: 2px solid #f1f5f9;
+            background: #fff;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.1);
+        }
+
+        /* ========================================
+           بخش سوم: سکشن هیرو (قهرمان)
+           ========================================
+        */
+        .hero {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .hero-layout {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 58px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .cta-button {
+            padding: 20px 45px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 18px;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-filled {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.25);
+        }
+
+        .cta-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .hero-visual {
+            flex: 1;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            filter: drop-shadow(0 30px 50px rgba(0,0,0,0.1));
+            animation: move-hero 6s ease-in-out infinite;
+        }
+
+        @keyframes move-hero {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(2deg); }
+        }
+
+        /* ========================================
+           بخش چهارم: ویژگی‌ها (با ریمیکس آیکون)
+           ========================================
+        */
+        .features {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 40px;
+        }
+
+        .f-card {
+            padding: 50px 30px;
+            border-radius: 35px;
+            background: var(--bg-body);
+            text-align: center;
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+        }
+
+        .f-card:hover {
+            background: #fff;
+            border-color: var(--primary-dark);
+            box-shadow: var(--card-shadow);
+            transform: translateY(-15px);
+        }
+
+        .f-card i {
+            font-size: 55px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .f-card h4 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .f-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* ========================================
+           بخش پنجم: محصولات و دوره‌ها
+           ========================================
+        */
+        .products {
+            padding: 120px 0;
+            background: #f1f5f9;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .course-item {
+            background: #fff;
+            border-radius: 35px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .course-item:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 40px 70px rgba(0,0,0,0.1);
+        }
+
+        .course-img {
+            height: 250px;
+            position: relative;
+        }
+
+        .course-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-details {
+            padding: 30px;
+        }
+
+        .course-details h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+            background: #f8fafc;
+            padding: 10px 15px;
+            border-radius: 12px;
+        }
+
+        .course-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-tag {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .cart-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            border: none;
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(-10deg);
+        }
+
+        /* ========================================
+           بخش ششم: فوتر
+           ========================================
+        */
+        footer {
+            background: #0f172a;
+            color: #fff;
+            padding: 100px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 100px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 60px;
+        }
+
+        .footer-copy {
+            text-align: center;
+            margin-top: 40px;
+            color: #64748b;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-flex">
+            <a href="#" class="logo-area">
+                <i class="ri-flashlight-fill"></i> SKILL-UP
+            </a>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#">صفحه اصلی</a></li>
+                    <li><a href="#">آکادمی هوش مصنوعی</a></li>
+                    <li><a href="#">جعبه ابزار</a></li>
+                    <li><a href="#">درباره کیان کور</a></li>
+                </ul>
+            </nav>
+
+            <div class="search-box">
+                <input type="text" placeholder="جستجوی پکیج آموزشی...">
+            </div>
+
+            <div class="auth-btns">
+                <a href="#" class="cta-button cta-filled" style="padding: 12px 30px; font-size: 14px;">
+                    <i class="ri-user-6-line"></i> پنل کاربری
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-layout">
+            <div class="hero-content">
+                <h1>با جادوی <span>هوش مصنوعی</span> <br> مجهز شو!</h1>
+                <p>یادگیری تخصصی مدرن‌ترین ابزارهای AI با استانداردهای جهانی و تدریس اختصاصی کیان، جوان‌ترین مخترع کشور.</p>
+                <div class="hero-btns">
+                    <a href="#courses" class="cta-button cta-filled">
+                        <i class="ri-rocket-2-line"></i> مشاهده دوره‌ها
+                    </a>
+                    <a href="#" class="cta-button cta-outline">
+                        <i class="ri-play-circle-line"></i> معرفی آکادمی
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="WizardAi.png" alt="Wizard AI">
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container features-grid">
+            
+            <div class="f-card">
+                <i class="ri-medal-line"></i>
+                <h4>مدرک بین‌المللی</h4>
+                <p>دریافت گواهینامه معتبر پس از اتمام دوره و قبولی در آزمون</p>
+            </div>
+
+            <div class="f-card">
+                <i class="ri-terminal-box-line"></i>
+                <h4>پروژه‌محور</h4>
+                <p>کار روی کدهای واقعی و پروژه‌های عملی در طول مسیر یادگیری</p>
+            </div>
+
+            <div class="f-card">
+                <i class="ri-infinite-line"></i>
+                <h4>دسترسی ابدی</h4>
+                <p>بدون محدودیت زمانی به تمامی ویدیوها و آپدیت‌ها دسترسی داشته باش</p>
+            </div>
+
+            <div class="f-card">
+                <i class="ri-customer-service-2-line"></i>
+                <h4>پشتیبانی VIP</h4>
+                <p>ارتباط مستقیم با مدرس برای حل مشکلات کدی و تئوری</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="products" id="courses">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 70px;">
+                <h2 style="font-size: 36px; font-weight: 900;">آموزش‌های ویژه و تخصصی</h2>
+                <div style="width: 80px; height: 5px; background: var(--primary); margin: 20px auto; border-radius: 10px;"></div>
+            </div>
+
+            <div class="products-grid">
+                
+                <div class="course-item">
+                    <div class="course-img">
+                        <img src="https://graphicparsa.mihancode.com/wp-content/uploads/2024/03/product-cover3.webp" alt="Course">
+                        <div style="position: absolute; top: 20px; left: 20px; background: var(--accent); color: white; padding: 5px 15px; border-radius: 10px; font-size: 12px; font-weight: 800;">ویژه</div>
+                    </div>
+                    <div class="course-details">
+                        <h3>دوره جامع طراحی رابط کاربری </h3>
+                        <div class="course-meta">
+                            <span><i class="ri-user-follow-line"></i> مدرس: کیان</span>
+                            <span><i class="ri-star-fill" style="color:#facc15"></i> ۵.۰</span>
+                        </div>
+                        <div class="course-bottom">
+                            <div class="price-tag">۴۸۰,۰۰۰ تومان</div>
+                            <button class="cart-button">
+                                <i class="ri-shopping-bag-4-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-item">
+                    <div class="course-img">
+                        <img src="https://graphicparsa.mihancode.com/wp-content/uploads/2024/03/product-cover2.webp" alt="Course">
+                    </div>
+                    <div class="course-details">
+                        <h3>دوره اموزش ایلاستریتور 2025</h3>
+                        <div class="course-meta">
+                            <span><i class="ri-user-follow-line"></i> مدرس: کیان</span>
+                            <span><i class="ri-star-fill" style="color:#facc15"></i> ۴.۹</span>
+                        </div>
+                        <div class="course-bottom">
+                            <div class="price-tag">۳۹۰,۰۰۰ تومان</div>
+                            <button class="cart-button">
+                                <i class="ri-shopping-bag-4-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-item">
+                    <div class="course-img">
+                        <img src="https://graphicparsa.mihancode.com/wp-content/uploads/2024/03/product-cover1.webp" alt="Course">
+                    </div>
+                    <div class="course-details">
+                        <h3>دوره اموزشی ایندیزاین 2025</h3>
+                        <div class="course-meta">
+                            <span><i class="ri-user-follow-line"></i> مدرس: کیان کور</span>
+                            <span><i class="ri-star-fill" style="color:#facc15"></i> ۴.۸</span>
+                        </div>
+                        <div class="course-bottom">
+                            <div class="price-tag">۱,۲۰۰,۰۰۰ تومان</div>
+                            <button class="cart-button">
+                                <i class="ri-shopping-bag-4-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+<section class="kian-birthday-edition">
+    <div class="container">
+        <div class="kian-box-v3">
+            
+            <div id="kianSlider">
+                <div class="kian-slide-v3 active">
+                    <div class="kian-visual-v3">
+                        <div class="kian-glow-v3"></div>
+                        <img src="AvatarTree.png" class="kian-img-v3">
+                    </div>
+                    <div class="kian-info-v3">
+                        <span class="kian-tag-v3">توسعه‌دهنده</span>
+                        <h3>ریحانه اسدی</h3>
+                        <p>توی این دوره یاد گرفتم چطور با ابزارهای AI سرعت طراحی‌هام رو ۱۰ برابر کنم.</p>
+                        <div class="kian-stars-v3">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+
+                <div class="kian-slide-v3">
+                    <div class="kian-visual-v3">
+                        <div class="kian-glow-v3"></div>
+                        <img src="AvatarTwo.png" class="kian-img-v3">
+                    </div>
+                    <div class="kian-info-v3">
+                        <span class="kian-tag-v3">هوش مصنوعی</span>
+                        <h3>پویا ناظمی</h3>
+                        <p>آموزش‌های کیان کاملاً پروژه‌محوره و مستقیم میره سر اصل مطلب.</p>
+                        <div class="kian-stars-v3">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kian-nav-v3">
+                <button onclick="changeKianSlide(-1)">❮</button>
+                <button onclick="changeKianSlide(1)" class="kian-orange-v3">❯</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .kian-birthday-edition { padding: 60px 0; direction: rtl; }
+    .kian-box-v3 {
+        background: #148f6e;
+        border-radius: 30px;
+        max-width: 800px;
+        margin: 0 auto;
+        min-height: 320px;
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    .kian-slide-v3 { display: none; width: 100%; padding: 0 40px; align-items: center; gap: 30px; }
+    .kian-slide-v3.active { display: flex; animation: kianIn 0.4s ease; }
+
+    .kian-visual-v3 { flex: 0 0 250px; height: 300px; position: relative; display: flex; justify-content: center; align-items: center; }
+    .kian-glow-v3 { position: absolute; width: 180px; height: 180px; background: rgba(255,255,255,0.25); border-radius: 50%; filter: blur(20px); z-index: 1; }
+    
+    .kian-img-v3 {
+        width: 250px !important; /* اسکیل رو یه ذره دیگه کم کردم */
+        height: auto !important;
+        position: relative;
+        z-index: 10;
+        transform: translate(20px, -20px); /* جابجایی به بیرون دایره */
+        filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3));
+    }
+
+    .kian-info-v3 { flex: 1; color: white; text-align: right; }
+    .kian-tag-v3 { background: #ff7b00; padding: 4px 10px; border-radius: 10px; font-size: 12px; }
+    .kian-info-v3 h3 { font-size: 28px; margin: 10px 0; }
+    .kian-info-v3 p { font-size: 16px; opacity: 0.9; }
+
+    .kian-nav-v3 { position: absolute; bottom: 20px; left: 30px; display: flex; gap: 8px; }
+    .kian-nav-v3 button { width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid white; background: transparent; color: white; cursor: pointer; }
+    .kian-orange-v3 { background: #ff7b00 !important; border: none !important; }
+
+    @keyframes kianIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+
+<script>
+    let kianIdx = 0;
+    const kianS = document.querySelectorAll('.kian-slide-v3');
+    function changeKianSlide(n) {
+        kianS[kianIdx].classList.remove('active');
+        kianIdx = (kianIdx + n + kianS.length) % kianS.length;
+        kianS[kianIdx].classList.add('active');
+    }
+</script>
+
+<section class="skillup-tools-section" id="abzar">
+    <div class="container">
+        <div class="tools-header">
+            <span class="mini-title">تجهیزات ما</span>
+            <h2>ابزارهای اختصاصی طراحی</h2>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-bezier-curve"></i> </div>
+                <h3>طراحی وکتور</h3>
+                <p>خلق المان‌های هندسی با دقت میلی‌متری و بدون افت کیفیت.</p>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>مدیریت دیتابیس</h3>
+                <p>ساختاردهی داده‌ها با منطق SQL برای پروژه‌های سنگین.</p>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>کدنویسی بهینه</h3>
+                <p>توسعه فرانت‌اندهایی که مثل ساعت دقیق کار می‌کنند.</p>
+            </div>
+
+            <div class="tool-card active-tool">
+                <div class="tool-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>هوش مصنوعی</h3>
+                <p>استفاده از الگوریتم‌های نوین برای تسریع در فرآیند اجرا.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .skillup-tools-section { padding: 80px 0; background: #f9f9f9; direction: rtl; }
+    .tools-header { text-align: center; margin-bottom: 50px; }
+    .mini-title { color: #1eb38b; font-weight: bold; font-size: 14px; }
+    .tools-header h2 { font-size: 32px; color: #333; margin-top: 10px; }
+    .header-line { width: 60px; height: 4px; background: #ff7b00; margin: 15px auto; border-radius: 2px; }
+
+    .tools-grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+        gap: 25px; 
+    }
+
+    .tool-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 20px;
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid #eee;
+        position: relative;
+    }
+
+    .tool-icon {
+        font-size: 40px;
+        color: #1eb38b;
+        margin-bottom: 20px;
+        transition: 0.3s;
+    }
+
+    .tool-card h3 { font-size: 20px; color: #222; margin-bottom: 15px; }
+    .tool-card p { font-size: 14px; color: #777; line-height: 1.6; }
+
+    /* افکت هوور - خمش رو اینجا می‌گیریم! */
+    .tool-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        border-color: #1eb38b;
+    }
+
+    .tool-card:hover .tool-icon {
+        transform: scale(1.2) rotate(10deg);
+        color: #ff7b00;
+    }
+
+    /* ابزار فعال یا ویژه */
+    .active-tool {
+        background: #1eb38b;
+        border: none;
+    }
+    .active-tool h3, .active-tool p, .active-tool .tool-icon { color: white; }
+    .active-tool:hover .tool-icon { color: #ff7b00; }
+
+    @media (max-width: 768px) {
+        .tools-grid { grid-template-columns: 1fr; padding: 0 20px; }
+    }
+</style>
+<section class="skillup-articles">
+    <div class="container">
+        <div class="tools-header">
+            <span class="mini-title">بیشتر یاد بگیرید</span>
+            <h2>آخرین مقالات آموزشی</h2>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="articles-grid">
+            <article class="article-card">
+                <div class="article-thumb">
+                    <div class="article-overlay"></div>
+                    <span class="article-tag">برنامه‌نویسی</span>
+                    <div class="custom-placeholder">C#</div>
+                </div>
+                <div class="article-body">
+                    <h3>اصول معماری Clean در C#</h3>
+                    <p>چطور کدهایی بنویسیم که مثل جوش آرگون تمیز و بدون نقص باشن؟</p>
+                    <a href="#" class="read-more">مطالعه مقاله ❯</a>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <div class="article-thumb">
+                    <div class="article-overlay"></div>
+                    <span class="article-tag">دیتابیس</span>
+                    <div class="custom-placeholder">SQL</div>
+                </div>
+                <div class="article-body">
+                    <h3>بهینه‌سازی کوئری‌های SQL</h3>
+                    <p>استراتژی‌های طلایی برای افزایش سرعت دیتابیس در پروژه‌های بزرگ.</p>
+                    <a href="#" class="read-more">مطالعه مقاله ❯</a>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <div class="article-thumb">
+                    <div class="article-overlay"></div>
+                    <span class="article-tag">طراحی</span>
+                    <div class="custom-placeholder">UI</div>
+                </div>
+                <div class="article-body">
+                    <h3>روانشناسی رنگ در رابط کاربری</h3>
+                    <p>چطور با انتخاب رنگ درست، نرخ تبدیل سایت رو منفجر کنیم؟</p>
+                    <a href="#" class="read-more">مطالعه مقاله ❯</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<style>
+    .skillup-articles { padding: 60px 0 100px; background: #fff; direction: rtl; }
+    
+    .articles-grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+        gap: 30px; 
+    }
+
+    .article-card {
+        background: #fff;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border: 1px solid #f0f0f0;
+        transition: 0.3s;
+    }
+
+    .article-thumb {
+        height: 180px;
+        background: linear-gradient(135deg, #1eb38b, #148f6e);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .custom-placeholder {
+        color: rgba(255,255,255,0.2);
+        font-size: 60px;
+        font-weight: 900;
+        letter-spacing: 5px;
+    }
+
+    .article-tag {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: #ff7b00;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 10px;
+        font-size: 12px;
+        z-index: 2;
+    }
+
+    .article-body { padding: 25px; }
+    .article-body h3 { font-size: 19px; color: #222; margin-bottom: 12px; font-weight: 800; }
+    .article-body p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 20px; }
+
+    .read-more {
+        color: #1eb38b;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    /* افکت هوور */
+    .article-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(30, 179, 139, 0.15);
+    }
+    .article-card:hover .read-more { color: #ff7b00; margin-right: 5px; }
+
+    @media (max-width: 768px) {
+        .articles-grid { padding: 0 20px; }
+    }
+</style>
+   <footer class="kian-footer">
+    
+    <div class="support-bar">
+        <div class="container">
+            <div class="support-wrapper">
+                <div class="support-text">
+                    <i class="fas fa-headset"></i>
+                    <h3>به پشتیبانی نیاز دارید؟</h3>
+                    <p>شماره‌تون رو وارد کنید تا کمتر از ۱۰ دقیقه باهاتون تماس بگیریم.</p>
+                </div>
+                <div class="support-form">
+                    <input type="tel" placeholder="شماره موبایل (مثلاً 0912...)" class="support-input">
+                    <button class="support-btn">ثبت درخواست</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>درباره اسکیل‌آپ</h4>
+                    <p>ما اینجا هستیم تا با دقتِ آرگون و دانشِ روز، پروژه‌های شما رو به سطح جدیدی ببریم. خلاقیت در کدنویسی تخصص ماست.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="#">دوره پایتون</a></li>
+                        <li><a href="#">آموزش SQL</a></li>
+                        <li><a href="#">خدمات طراحی</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>ارتباط با ما</h4>
+                    <p>آدرس: ساختمان نخبگان، واحد کیان‌کور</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>تمامی حقوق برای برند <strong>Skill-Up</strong> محفوظ است. طراحی شده با ❤️ در آزمایشگاه کیان.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .kian-footer { direction: rtl; font-family: 'Tahoma', sans-serif; }
+
+    /* بخش آبی پشتیبانی */
+    .support-bar {
+        background: #0056b3; /* آبی عمیق و اعتمادبخش */
+        padding: 40px 0;
+        border-radius: 50px 50px 0 0;
+        position: relative;
+        z-index: 2;
+        margin-top: -30px; /* برای اینکه با بخش قبلی کمی تداخل داشته باشه و مدرن بشه */
+    }
+
+    .support-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .support-text { color: white; }
+    .support-text h3 { font-size: 24px; margin-bottom: 5px; font-weight: 900; }
+    .support-text p { opacity: 0.8; font-size: 14px; }
+    .support-text i { font-size: 30px; margin-bottom: 10px; color: #ff7b00; }
+
+    .support-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    
+    .support-input {
+        padding: 15px 25px;
+        border-radius: 15px;
+        border: none;
+        width: 250px;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .support-btn {
+        padding: 15px 30px;
+        border-radius: 15px;
+        border: none;
+        background: #ff7b00;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .support-btn:hover { background: #e66a00; transform: scale(1.05); }
+
+    /* بخش اصلی فوتر */
+    .main-footer {
+        background: #1a1a1a;
+        color: #ddd;
+        padding: 60px 0 20px;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+
+    .footer-col h4 { color: white; margin-bottom: 20px; font-size: 18px; border-right: 3px solid #1eb38b; padding-right: 10px; }
+    .footer-col p { line-height: 1.8; font-size: 14px; }
+    .footer-col ul { list-style: none; padding: 0; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { color: #aaa; text-decoration: none; transition: 0.3s; }
+    .footer-col ul li a:hover { color: #1eb38b; padding-right: 5px; }
+
+    .footer-bottom {
+        text-align: center;
+        border-top: 1px solid #333;
+        padding-top: 20px;
+        font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .support-wrapper { flex-direction: column; text-align: center; }
+        .support-form { justify-content: center; }
+        .support-input { width: 100%; }
+    }
+</style>
+
+</body>
+</html>
